@@ -1,3 +1,2 @@
 Proyecto de pruebas
-Clase 1 
-funcionalidad
+Prueba 1
