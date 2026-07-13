@@ -1,0 +1,15 @@
+
+const autenticar = (req, res, next) => {
+    // Obtenemos la clave desde las cabeceras (headers)
+    const apiKey = req.headers['x-api-key'];
+
+    // Validamos contra la clave secreta requerida
+    if (apiKey === 'mi-clave-secreta') {
+        next(); // Todo ok, damos el pase a la siguiente función (el controlador)
+    } else {
+        // Bloqueamos la petición respondiendo de inmediato
+        res.status(401).json({ error: 'Acceso no autorizado' });
+    }
+};
+
+module.exports = autenticar;

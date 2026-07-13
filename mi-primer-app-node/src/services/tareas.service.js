@@ -1,56 +1,42 @@
  let tareas = [
-      { id: 1, descripcion: 'Aprender Express.js', completada: false },
-      { id: 2, descripcion: 'Construir una API', completada: false }
-    ];
-    let nextId = 3;
+  { id: 1, titulo: 'Aprender Node.js' },
+  { id: 2, titulo: 'Crear una API REST' },
+  { id: 3, titulo: 'Implementar middleware' }
+];
+let nextId = 4;
 
- 
-     const  obtenerTodasLasTareas = () =>{
-        return tareas;
-      } 
+const obtenerTodas = () => {
+    return tareas;
+};
 
-      const obtenerTareaPorId = (id) => {
-        return tareas.find(t => t.id === id);
-      }
+const obtenerPorId = (id) => {
+    return tareas.find(t => t.id === id);
+};
 
-      const crearTarea = (descripcion) => {
-        const nuevaTarea = {
-          id: nextId++,
-          descripcion: descripcion,
-          completada: false
-        };
-        tareas.push(nuevaTarea);
-        return nuevaTarea;
-      }
+const crear = (titulo) => {
+    const nuevaTarea = { id: nextId++, titulo };
+    tareas.push(nuevaTarea);
+    return nuevaTarea;
+};
 
-        const actualizarTarea = (id, descripcion, completada) => {
-        const tarea = tareas.find(t => t.id === id);
-        if (!tarea) {
-          return null;
-        }
-        if (descripcion !== undefined) {
-          tarea.descripcion = descripcion;
-        }
-        if (completada !== undefined) {
-          tarea.completada = completada;
-        }
-        return tarea;
-        }
+const actualizar = (id, titulo) => {
+    const tarea = obtenerPorId(id);
+    if (!tarea) return null;
+    tarea.titulo = titulo;
+    return tarea;
+};
 
-        const eliminarTarea = (id) => {
-        const index = tareas.findIndex(t => t.id === id);
-        if (index !== -1) {
-          tareas.splice(index, 1);
-          return true;
-        }
-        return false;
-        }
-    
+const eliminar = (id) => {
+    const index = tareas.findIndex(t => t.id === id);
+    if (index === -1) return false;
+    tareas.splice(index, 1);
+    return true;
+};
 
-    module.exports = {
-        obtenerTodasLasTareas,
-        obtenerTareaPorId,
-        crearTarea,
-        actualizarTarea,
-        eliminarTarea
-    };
+module.exports = {
+    obtenerTodas,
+    obtenerPorId,
+    crear,
+    actualizar,
+    eliminar
+};

@@ -1,17 +1,15 @@
-const express = require('express'); // Importa la librería Express
-const app = express(); 
-const PORT = 3000; // Puerto en el que se ejecutará el servidor
+const express = require('express');
+const app = express();
+const PORT = 3000;
 
-    app.use(express.json());
-    const tareasRouter = require('./src/router/tareas.router');
-    app.use('/api/tareas', tareasRouter);
+// 1. Clave absoluta para evitar errores de req.body undefined
+app.use(express.json());
 
-    app.listen(PORT, () => {
-      console.log(`Servidor escuchando en http://localhost:${PORT}`);
-    });
+// 2. Montamos el router bajo el prefijo solicitado
+const tareasRouter = require('./src/router/tareas.router');
+app.use('/tareas', tareasRouter);
 
-   // app.use((err, req, res, next) => {
-   //     console.error(err.stack);
-    //    res.status(err.status || 500).json({ 
-    //        mensaje: err.message || 'Ocurrió un error inesperado en el servidor', });
-   // });
+// 3. Encendemos el servidor
+app.listen(PORT, () => {
+    console.log(`Servidor escuchando en http://localhost:${PORT}`);
+});
