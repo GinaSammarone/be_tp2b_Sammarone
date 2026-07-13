@@ -1,2 +1,2 @@
 Proyecto de pruebas
-Prueba 1
+Clase 1 
