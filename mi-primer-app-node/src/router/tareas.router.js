@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const tareasController = require('../controllers/tareas.controller');
+const tareasController = require('../controllers/Tareas.controller');
 
 router.get('/', tareasController.getTodasLasTareas);
 router.get('/:id', tareasController.obtenerTareaPorId);
